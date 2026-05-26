@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Examination System - QA Testing Arena</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Simulation Visual Highlight Element -->
+  <div id="element-highlighter" class="element-highlight"></div>
+
+  <div class="app-container">
+    
+    <!-- MAIN EXAM PORTAL -->
+    <main class="exam-portal">
+      
+      <!-- HEADER BAR (Shows once logged in) -->
+      <header class="portal-header" id="portal-header" style="display: none;">
+        <div class="portal-logo" id="portal-logo-click">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Exams<span style="color: var(--primary);">System</span></span>
+        </div>
+        <div class="portal-nav-user">
+          <button class="btn btn-secondary btn-sm" id="nav-create-exam-btn">
+            <i class="fa-solid fa-plus"></i> Create Exam
+          </button>
+          <div class="user-avatar" id="user-initials">ST</div>
+          <button class="btn btn-secondary" id="logout-btn" style="padding: 0.5rem 1rem;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW: LOGIN -->
+      <section id="login-view" class="view-container active">
+        <div class="glass-card auth-card">
+          <div class="auth-header">
+            <div class="portal-logo" style="justify-content: center; margin-bottom: 1rem; font-size: 2rem;">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Exams<span style="color: var(--primary);">System</span></span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your exam dashboard</p>
+          </div>
+
+          <!-- Error Message Banner -->
+          <div id="login-error-banner" class="error-banner">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="login-error-text">Invalid email or password.</span>
+          </div>
+
+          <form id="login-form" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input type="email" id="login-email" class="form-control" placeholder="student@university.edu" autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" class="form-control" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%; margin-top: 1rem;">
+              Sign In <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Don't have an account? <a href="#" id="go-to-register">Register here</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: REGISTRATION -->
+      <section id="register-view" class="view-container">
+        <div class="glass-card auth-card">
+          <div class="auth-header">
+            <h2>Create Student Account</h2>
+            <p>Register to take scheduled online examinations</p>
+          </div>
+
+          <div id="register-error-banner" class="error-banner">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="register-error-text">Passwords do not match.</span>
+          </div>
+
+          <form id="register-form" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="Jane Doe">
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="jane.doe@university.edu">
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" class="form-control" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label for="reg-confirm-password">Confirm Password</label>
+              <input type="password" id="reg-confirm-password" class="form-control" placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary" id="register-submit-btn" style="width: 100%; margin-top: 1rem;">
+              Create Account <i class="fa-solid fa-user-plus"></i>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Already have an account? <a href="#" id="go-to-login">Sign in</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: STUDENT DASHBOARD -->
+      <section id="dashboard-view" class="view-container">
+        <div class="welcome-banner">
+          <h1>Hello, <span id="dashboard-student-name" class="text-gradient">Student</span>!</h1>
+          <p>You have pending exams assigned for today. Make sure you have a stable connection before beginning.</p>
+        </div>
+
+        <div class="dashboard-section">
+          <h2 style="font-size: 1.25rem; border-left: 3px solid var(--primary); padding-left: 0.75rem; margin-bottom: 1rem;">Available Examinations</h2>
+          <div class="exam-grid" id="exam-list-container">
+            <!-- Dynamic Exam Cards Go Here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: CREATE/MANAGE EXAM (Teacher view) -->
+      <section id="create-exam-view" class="view-container">
+        <div class="glass-card">
+          <h2 style="margin-bottom: 1rem;"><i class="fa-solid fa-circle-plus" style="color: var(--primary);"></i> Create Custom Examination</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem;">Configure details, exam parameters, and add question entries.</p>
+
+          <form id="create-exam-form" onsubmit="event.preventDefault();" class="creator-steps">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="new-exam-title">Exam Title</label>
+                <input type="text" id="new-exam-title" class="form-control" placeholder="e.g., Python Core Basics" required>
+              </div>
+              <div class="form-group">
+                <label for="new-exam-duration">Duration (Minutes)</label>
+                <input type="number" id="new-exam-duration" class="form-control" placeholder="e.g., 5" value="5" min="1" required>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+              <h3 style="font-size: 1.1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <span>Questions</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="creator-add-question-btn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                  <i class="fa-solid fa-plus"></i> Add Question
+                </button>
+              </h3>
+
+              <div id="creator-questions-list">
+                <!-- Question Builders populated here -->
+              </div>
+            </div>
+
+            <div class="question-actions" style="border-top: 1px solid var(--border-color); margin-top: 2rem; padding-top: 1.5rem;">
+              <button type="button" class="btn btn-secondary" id="creator-cancel-btn">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="creator-save-btn">Publish Exam</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW: ACTIVE EXAM SCREEN -->
+      <section id="active-exam-view" class="view-container">
+        <div class="exam-active-header">
+          <div>
+            <h2 id="active-exam-title" style="font-size: 1.4rem;">Computer Networks Assessment</h2>
+            <p id="active-exam-subtitle" style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">Candidate: <span id="candidate-name" style="color: var(--text-primary); font-weight: 500;">Jane Doe</span></p>
+          </div>
+          <div class="exam-timer-box timer-normal" id="timer-box">
+            <i class="fa-regular fa-clock"></i>
+            <span id="exam-timer-clock">00:00</span>
+          </div>
+        </div>
+
+        <div class="exam-content-layout">
+          <!-- Left: Question Area -->
+          <div class="question-pane">
+            <div class="glass-card" style="padding: 1.75rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <span class="badge badge-info" id="active-question-number">Question 1 of 5</span>
+                <button class="btn btn-secondary btn-sm" id="flag-question-btn" style="padding: 0.35rem 0.7rem; font-size: 0.75rem;">
+                  <i class="fa-regular fa-flag"></i> Flag
+                </button>
+              </div>
+
+              <div class="question-text" id="question-text-content">
+                What does IP stand for in network terminology?
+              </div>
+
+              <div class="option-list" id="options-container">
+                <!-- Dynamically populated options -->
+              </div>
+
+              <div class="question-actions">
+                <button class="btn btn-secondary" id="prev-question-btn"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                <button class="btn btn-secondary" id="next-question-btn">Next <i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Grid Navigator -->
+          <div class="question-nav-pane">
+            <h3 style="font-size: 0.95rem; margin-bottom: 0.5rem;">Nav Panel</h3>
+            <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;">Select question number to skip directly.</p>
+            
+            <div class="question-grid" id="question-nav-grid">
+              <!-- Grid item buttons -->
+            </div>
+
+            <button class="btn btn-primary" id="submit-exam-btn" style="width: 100%; margin-top: 1.5rem;">
+              Submit Exam
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: EXAM RESULTS -->
+      <section id="results-view" class="view-container">
+        <div class="glass-card result-container">
+          <div class="portal-logo" style="justify-content: center; margin-bottom: 1rem; font-size: 2.2rem; color: var(--success);">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h2>Exam Completed</h2>
+          <p style="color: var(--text-secondary);">Your score has been successfully computed and logged.</p>
+
+          <div class="score-circle-container">
+            <div class="score-circle" id="score-ring">
+              <div class="score-circle-inner">
+                <span class="score-value" id="score-txt-val">4/5</span>
+                <span class="score-total" id="score-txt-percentage">80% Score</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="breakdown-stat">
+              <span class="breakdown-num" id="stat-total-q">5</span>
+              <span class="breakdown-label">Total Questions</span>
+            </div>
+            <div class="breakdown-stat">
+              <span class="breakdown-num" id="stat-correct-q" style="color: var(--success);">4</span>
+              <span class="breakdown-label">Correct</span>
+            </div>
+            <div class="breakdown-stat">
+              <span class="breakdown-num" id="stat-wrong-q" style="color: var(--error);">1</span>
+              <span class="breakdown-label">Incorrect</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="results-dashboard-btn" style="width: 100%;">
+            Return to Dashboard <i class="fa-solid fa-house"></i>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- QA TESTING SIDEBAR PANEL -->
+    <aside class="qa-console" id="qa-console">
+      <div class="qa-header">
+        <h2 style="font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fa-solid fa-flask" style="color: var(--primary);"></i>
+          <span>QA Control Sandbox</span>
+        </h2>
+        
+        <div class="qa-nav">
+          <button class="qa-nav-btn active" data-pane="bugs-pane">Bugs</button>
+          <button class="qa-nav-btn" data-pane="testcases-pane">Test Cases</button>
+          <button class="qa-nav-btn" data-pane="jira-pane">JIRA</button>
+          <button class="qa-nav-btn" data-pane="automation-pane">Auto-Test</button>
+        </div>
+      </div>
+
+      <div class="qa-pane-content">
+        
+        <!-- PANE: DEFECTS TOGGLE -->
+        <div class="qa-panel-pane active" id="bugs-pane">
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Defect Simulator</h3>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Toggle active bugs in the system code to test failures.</p>
+          </div>
+
+          <div class="bug-list">
+            <!-- Bug 1 -->
+            <div class="bug-item" id="bug-login-empty">
+              <div class="bug-info">
+                <div class="bug-title">Empty Fields Allowed</div>
+                <div class="bug-desc">Login form bypasses blank input checks and logs in anyway.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-bug-login-empty">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <!-- Bug 2 -->
+            <div class="bug-item" id="bug-timer-nosub">
+              <div class="bug-info">
+                <div class="bug-title">Persistent Exam Timer</div>
+                <div class="bug-desc">Timer continues ticking in background after student submits exam.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-bug-timer-nosub">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <!-- Bug 3 -->
+            <div class="bug-item" id="bug-score-calc">
+              <div class="bug-info">
+                <div class="bug-title">Broken Marking Scheme</div>
+                <div class="bug-desc">System miscalculates score by double-marking incorrect answers.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-bug-score-calc">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <!-- Bug 4 -->
+            <div class="bug-item" id="bug-mobile-submit">
+              <div class="bug-info">
+                <div class="bug-title">Mobile Submission Bug</div>
+                <div class="bug-desc">Submit Exam button becomes completely unclickable on smaller widths.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-bug-mobile-submit">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE: EXCEL TEST CASES -->
+        <div class="qa-panel-pane" id="testcases-pane">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <h3 style="font-size: 1rem;">Excel Test Matrix</h3>
+            <button class="btn btn-secondary" id="reset-excel-btn" style="padding: 0.25rem 0.6rem; font-size: 0.75rem;">Reset Status</button>
+          </div>
+          
+          <div class="excel-table-container">
+            <div class="excel-header-row">
+              <div class="excel-header-cell center">ID</div>
+              <div class="excel-header-cell">Scenario</div>
+              <div class="excel-header-cell center">Status</div>
+            </div>
+            <div id="excel-rows-container" style="max-height: 480px; overflow-y: auto;">
+              <!-- Dynamic Excel Rows populated here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE: JIRA BUG TRACKER -->
+        <div class="qa-panel-pane" id="jira-pane">
+          <div class="jira-header">
+            <div>
+              <h3 style="font-size: 1rem;">JIRA Issue Log</h3>
+              <p style="font-size: 0.75rem; color: var(--text-secondary);">Track and log discovered software defects.</p>
+            </div>
+            <button class="btn btn-primary" id="jira-create-bug-btn" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;">
+              <i class="fa-solid fa-bug"></i> Log Bug
+            </button>
+          </div>
+
+          <div class="jira-issues" id="jira-list-container">
+            <!-- Dynamic JIRA Issues Go Here -->
+          </div>
+        </div>
+
+        <!-- PANE: SELENIUM AUTOMATION RUNNER -->
+        <div class="qa-panel-pane" id="automation-pane">
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 0.25rem;">Selenium CLI Simulator</h3>
+            <p style="font-size: 0.75rem; color: var(--text-secondary);">Simulates Selenium automated test suite against current DOM selectors.</p>
+          </div>
+
+          <div class="automation-pane">
+            <div class="terminal-window" id="automation-terminal">
+              <div class="terminal-line info">Selenium Test Runner v1.0.0 Ready.</div>
+              <div class="terminal-line cmd">Press 'Run Automated Suite' to begin testing.</div>
+            </div>
+            <button class="btn btn-success" id="automation-run-btn" style="width: 100%;">
+              <i class="fa-solid fa-play"></i> Run Automated Suite
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- MOBILE QA BUTTON TOGGLE -->
+    <button class="qa-toggle-btn" id="qa-toggle-mobile" title="Open QA Control Panel">
+      <i class="fa-solid fa-flask"></i>
+    </button>
+  </div>
+
+  <!-- JIRA REPORT MODAL -->
+  <div class="modal-overlay" id="jira-modal">
+    <div class="modal-content">
+      <h3 style="font-size: 1.2rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-bug" style="color: var(--error);"></i> Create Defect Ticket
+      </h3>
+      
+      <form id="jira-bug-form" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label for="jira-title">Summary / Short Title</label>
+          <input type="text" id="jira-title" class="form-control" placeholder="e.g. Timer fails to freeze after submission" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="jira-priority">Priority</label>
+            <select id="jira-priority" class="form-control" style="background-color: var(--bg-primary);">
+              <option value="CRITICAL">Critical</option>
+              <option value="HIGH">High</option>
+              <option value="MEDIUM" selected>Medium</option>
+              <option value="LOW">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jira-module">Associated Module</label>
+            <select id="jira-module" class="form-control" style="background-color: var(--bg-primary);">
+              <option value="Login">Login</option>
+              <option value="Registration">Registration</option>
+              <option value="Dashboard">Dashboard</option>
+              <option value="Active Exam">Active Exam</option>
+              <option value="Timer">Timer</option>
+              <option value="Results">Results</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="jira-desc">Steps to Reproduce & Expected Behavior</label>
+          <textarea id="jira-desc" class="form-control" rows="4" placeholder="1. Start an exam&#10;2. Click Submit&#10;3. Observe timer still ticking..." required style="resize: none;"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="jira-cancel-modal">Cancel</button>
+          <button type="submit" class="btn btn-danger" id="jira-save-modal">Create Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

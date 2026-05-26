@@ -1,0 +1,79 @@
+[
+  {
+    "id": "TC-01",
+    "module": "Login",
+    "scenario": "Verify login with valid credentials",
+    "expected": "User session created; redirect to dashboard",
+    "status": "untested"
+  },
+  {
+    "id": "TC-02",
+    "module": "Login",
+    "scenario": "Verify validation for invalid password",
+    "expected": "Error message 'Invalid email or password' displayed",
+    "status": "untested"
+  },
+  {
+    "id": "TC-03",
+    "module": "Login",
+    "scenario": "Verify validation for empty login fields",
+    "expected": "Error message 'Fields cannot be empty' displayed",
+    "status": "untested"
+  },
+  {
+    "id": "TC-04",
+    "module": "Registration",
+    "scenario": "Verify registration details match validation rules",
+    "expected": "User registered successfully; redirected to login",
+    "status": "untested"
+  },
+  {
+    "id": "TC-05",
+    "module": "Dashboard",
+    "scenario": "Verify student can start the active exam",
+    "expected": "Starts countdown timer; displays question #1",
+    "status": "untested"
+  },
+  {
+    "id": "TC-06",
+    "module": "Timer",
+    "scenario": "Verify timer counts down correctly in real time",
+    "expected": "Timer decreases by 1 second every second",
+    "status": "untested"
+  },
+  {
+    "id": "TC-07",
+    "module": "Timer",
+    "scenario": "Verify timer stops upon exam submission",
+    "expected": "Timer freezes and does not continue in background",
+    "status": "untested"
+  },
+  {
+    "id": "TC-08",
+    "module": "Exam Content",
+    "scenario": "Verify selected answers are saved in state",
+    "expected": "Option remains selected when navigation occurs",
+    "status": "untested"
+  },
+  {
+    "id": "TC-09",
+    "module": "Results",
+    "scenario": "Verify score calculation matches correct answers",
+    "expected": "Total score calculated matches standard marking keys",
+    "status": "untested"
+  },
+  {
+    "id": "TC-10",
+    "module": "Exam Interface",
+    "scenario": "Verify submit button works on all device viewports",
+    "expected": "Submit exam completes action cleanly without overlap",
+    "status": "untested"
+  },
+  {
+    "id": "TC-11",
+    "module": "Logout",
+    "scenario": "Verify logout clears credentials and redirects",
+    "expected": "Logged out safely; routes back to login screen",
+    "status": "untested"
+  }
+]
